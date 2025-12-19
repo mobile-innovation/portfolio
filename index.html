@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masato - Mobile Engineer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* 1. THE SETUP - Modernized */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+    --accent-color: #65a30d; /* Lime Green */
+    --text-dark: #111827;
+    --text-grey: #4b5563;
+    --bg-light: #f9fafb;
+    --card-bg: #ffffff;
+    --glass-border: 1px solid rgba(0, 0, 0, 0.05);
+    /* Ring Notebook Colors */
+    --ring-metal: #94a3b8;
+    --ring-highlight: #e2e8f0;
+    --ring-shadow: #64748b;
+    --hole-color: #334155;
+}
+
+body {
+  background: linear-gradient(135deg, #d1d5db 0%, #e5e7eb 100%); /* Slightly darker background for contrast */
+  display: grid;
+  gap: 60px; /* Increased gap */
+  grid-template-columns: 1fr;
+  margin: 0;
+  min-height: 100vh;
+  padding: 60px 0;
+  place-items: center;
+  font-family: 'Urbanist', 'Noto Sans JP', sans-serif;
+  color: var(--text-grey);
+}
+
+.slide-container {
+  align-items: flex-start;
+  background-color: var(--card-bg);
+  /* Note shape: straighter left edge, rounded right edge */
+  border-radius: 4px 24px 24px 4px;
+  border: var(--glass-border);
+  box-shadow: 
+    10px 20px 40px -10px rgba(0, 0, 0, 0.2), /* Deeper shadow for depth */
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  height: 720px;
+  justify-content: center;
+  overflow: hidden;
+  /* Increased left padding for rings */
+  padding: 60px 80px 60px 130px;
+  position: relative;
+  width: 1280px;
+}
+
+/* 1.1 RING NOTEBOOK STYLING */
+
+/* The Punch Holes (::before) */
+.slide-container::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    bottom: 30px;
+    left: 40px;
+    width: 20px;
+    /* Create repeating circles for holes */
+    background-image: radial-gradient(circle, var(--hole-color) 35%, transparent 40%);
+    background-size: 100% 60px; /* Spacing of holes */
+    background-position: center top;
+    background-repeat: repeat-y;
+    z-index: 10;
+    opacity: 0.2; /* Subtle holes */
+}
+
+/* Background Abstract Shapes - Modified for Note Style */
+/* Removed previous ::before/after shapes to make room for rings */
+.bg-shape-2 {
+    content: '';
+    position: absolute;
+    bottom: -15%;
+    right: -5%; /* Moved to right */
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(101, 163, 13, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(40px);
+}
+/* Additional decorative shape inside */
+.slide-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, transparent 50%, rgba(101, 163, 13, 0.1) 50%);
+    border-bottom-left-radius: 100%;
+    pointer-events: none;
+}
+
+
+/* 2. CONSISTENT TYPOGRAPHY - Modernized */
+.slide-container h1,
+.slide-container h2,
+.slide-container h3,
+.slide-container h4 {
+  color: var(--text-dark);
+  font-weight: 800; /* Bolder headings */
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.02em;
+}
+
+.slide-container h1 span,
+.slide-container h2 span,
+.slide-container strong {
+  color: var(--accent-color);
+}
+
+.slide-container p,
+.slide-container li,
+.slide-container .subtitle,
+.slide-container td,
+.slide-container th {
+  color: var(--text-grey);
+  font-size: 18px;
+  line-height: 1.7; /* Increased line-height */
+  position: relative;
+  z-index: 1;
+}
+
+.slide-container h1 {
+  font-size: 96px; /* Larger Title */
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--text-dark) 30%, var(--accent-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.slide-container .slide-title {
+  font-size: 48px;
+  margin-bottom: 30px;
+  position: relative;
+  padding-left: 0;
+  border: none;
+}
+
+.slide-container .slide-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 60px;
+    height: 4px;
+    background: var(--accent-color);
+    border-radius: 2px;
+}
+
+/* 3. LAYOUT DEFINITIONS */
+.content-area {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px; /* Increased gap */
+  width: 100%;
+  align-items: center;
+}
+
+.image-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 400px;
+  width: 100%;
+  border: var(--glass-border);
+  position: relative;
+  background-color: var(--bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.image-wrapper img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+/* Hover effect for images */
+.image-wrapper:hover img {
+    transform: scale(1.05);
+}
+
+/* Tiled Layouts - Glassmorphism Tiles */
+.tiled-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  width: 100%;
+}
+
+.tile {
+  background-color: rgba(249, 250, 251, 0.8); /* Slightly more opaque for paper feel */
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border: var(--glass-border);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.tile:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    border-color: var(--accent-color);
+}
+
+.tile .icon {
+  font-size: 36px;
+  color: var(--accent-color);
+  margin-bottom: 10px;
+  background: rgba(101, 163, 13, 0.1);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+}
+
+.tile h3 {
+  font-size: 22px;
+}
+
+/* Table Layout - Modernized */
+.table-layout table {
+  width: 100%;
+  border-collapse: separate; /* Changed for border-radius */
+  border-spacing: 0 10px; /* Space between rows */
+  font-size: 16px;
+}
+
+.table-layout th {
+  text-align: left;
+  padding: 15px 20px;
+  color: var(--accent-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid rgba(101, 163, 13, 0.2);
+}
+
+.table-layout td {
+  padding: 20px;
+  background-color: rgba(249, 250, 251, 0.6);
+  border-top: 1px solid rgba(0, 0, 0, 0.02);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.table-layout tr td:first-child {
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-left: 1px solid rgba(0, 0, 0, 0.02);
+    font-weight: 700;
+    color: var(--text-dark);
+}
+.table-layout tr td:last-child {
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-right: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+/* List Styles */
+ul.styled-list {
+  list-style: none;
+  padding: 0;
+}
+
+ul.styled-list li {
+  margin-bottom: 15px;
+  padding-left: 30px;
+  position: relative;
+}
+
+ul.styled-list li::before {
+  content: '\f058'; /* FontAwesome check-circle */
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  color: var(--accent-color);
+  position: absolute;
+  left: 0;
+  top: 2px;
+}
+
+/* Quote Layout */
+.quote-layout {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.quote-layout blockquote {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 30px;
+  color: var(--text-dark);
+}
+
+.quote-layout cite {
+  font-size: 24px;
+  color: var(--accent-color);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* Bleed Image Layout */
+.slide-container.bleed-image-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  gap: 0;
+  align-items: stretch; /* Stretch to fill height */
+}
+
+.slide-container.bleed-image-layout > .content-container {
+  padding: 80px 80px 80px 0; /* Adjusted padding */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2; /* Ensure content is above image shadow */
+}
+
+.slide-container.bleed-image-layout > .image-container {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  /* Adjust image container to fit new border radius */
+  margin: -60px -80px -60px 0; 
+  height: 720px;
+}
+
+.slide-container.bleed-image-layout img.bleed-image-side {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  /* Only round right corners */
+  border-top-right-radius: 24px;
+  border-bottom-right-radius: 24px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* Gantt Chart Styles (New for Parallel Timeline) */
+.gantt-chart {
+    width: 100%;
+    position: relative;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.gantt-axis {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    color: var(--text-grey);
+    font-weight: 700;
+    font-size: 14px;
+    width: 90%; /* Adjust to match grid range */
+    margin-left: 5%;
+}
+
+.gantt-row {
+    position: relative;
+    height: 70px;
+    width: 100%;
+}
+
+.gantt-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    height: 55px;
+    border-radius: 8px; /* Slightly squarer for paper feel */
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    transition: transform 0.3s ease;
+}
+.gantt-bar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+/* Specific Bar Styles */
+.gantt-bar.foundation {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: var(--text-grey);
+}
+.gantt-bar.main-track {
+    background: linear-gradient(90deg, #ecfccb 0%, var(--accent-color) 100%);
+    border: none;
+    color: #1a2e05; /* Dark Green Text */
+}
+
+.gantt-bar.parallel-track {
+    background: #fff;
+    border: 2px solid var(--accent-color);
+    color: var(--text-dark);
+}
+.gantt-bar.parallel-track-2 {
+    /* 背景を薄い青、文字を濃い青に変更して可読性を確保 */
+    background: rgba(6, 182, 212, 0.1); 
+    border: 2px solid #06b6d4;
+    color: #0e7490; /* Dark Cyan/Blue text */
+    box-shadow: 0 4px 6px rgba(6, 182, 212, 0.1);
+}
+
+.gantt-info {
+    font-size: 16px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+.gantt-info strong {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 4px;
+    color: inherit; /* Inherit color from bar */
+}
+.gantt-info strong span {
+    color: inherit;
+}
+.gantt-info .text-sm {
+    font-size: 13px;
+    opacity: 0.8;
+    font-family: 'Urbanist', sans-serif;
+}
+.gantt-info .tag {
+    display: inline-block;
+    background: rgba(0,0,0,0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-left: 6px;
+    font-weight: 700;
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title -->
+<div class="slide-container" id="slide1">
+    <div class="slide-decoration"></div>
+    <div class="bg-shape-2"></div>
+    <div class="content-area" style="align-items: flex-start; text-align: left;">
+        <p class="subtitle" style="font-weight: 700; letter-spacing: 0.05em; margin-bottom: 10px;">PORTFOLIO</p>
+        <h1>Masato</h1>
+        <p class="subtitle" style="font-size: 32px; color: var(--accent-color); margin-top: 10px; font-weight: 700;">Senior Mobile Application Engineer</p>
+        <div style="margin-top: 50px; padding-top: 30px; max-width: 700px;">
+            <p style="font-size: 22px; font-weight: 500; leading-relaxed">
+                10年以上のモバイルアプリ開発経験。<br>
+                上流工程から実装、マネジメントまで一貫して対応する<strong style="color: var(--accent-color);">フルスタックエンジニア</strong>。
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 2: Executive Summary -->
+<div class="slide-container" id="slide2">
+    <div class="slide-decoration"></div>
+    <div class="bg-shape-2" style="left: auto; right: -5%; bottom: -20%;"></div>
+    <h2 class="slide-title">Executive Summary</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <p style="margin-bottom: 30px; font-size: 20px;">
+                    <strong>モバイルアプリ開発のスペシャリスト</strong>として、iOS/Androidの両プラットフォームにおいて10年以上の実績を持ちます。要件定義から設計、開発、テスト、運用保守まで、プロジェクトの全工程をリードしてきました。
+                </p>
+                <ul class="styled-list">
+                    <li><strong>Full Stack Mobile:</strong> Swift, Kotlin, Flutterなど幅広い技術に対応。</li>
+                    <li><strong>Leadership:</strong> 5〜10名規模のチームリーダーとして、品質管理とメンバー育成を推進。</li>
+                    <li><strong>Innovation:</strong> AI・RPA技術を積極的に取り入れ、医療・福祉分野でのソリューション開発に注力。</li>
+                </ul>
+            </div>
+            <div class="image-wrapper">
+                <img src="https://placehold.co/600x400/f3f4f6/65a30d?text=Mobile+Development+Concept" alt="Mobile Development Concept">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Technical Skills -->
+<div class="slide-container" id="slide3" style="justify-content: flex-start;">
+    <div class="slide-decoration"></div>
+    <h2 class="slide-title">Technical Proficiency</h2>
+    <div class="content-area">
+        <div class="table-layout">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Category</th>
+                        <th style="width: 30%;">Technology</th>
+                        <th style="width: 15%;">Years</th>
+                        <th>Proficiency Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mobile</td>
+                        <td>Objective-C / Swift</td>
+                        <td>9+ Years</td>
+                        <td>環境設計・構築、指導、大規模改修が可能</td>
+                    </tr>
+                    <tr>
+                        <td>Mobile</td>
+                        <td>Android Java / Kotlin / Dart</td>
+                        <td>4-5 Years</td>
+                        <td>最適なコード記述、指示、改修が可能</td>
+                    </tr>
+                    <tr>
+                        <td>Backend / AI</td>
+                        <td>Python (Django/FastAPI)</td>
+                        <td>2 Years</td>
+                        <td>API開発、RPA構築、AIライブラリ活用</td>
+                    </tr>
+                    <tr>
+                        <td>Backend</td>
+                        <td>PHP</td>
+                        <td>2 Years</td>
+                        <td>基本的なプログラミングが可能</td>
+                    </tr>
+                    <tr>
+                        <td>Database</td>
+                        <td>SQLite / MySQL</td>
+                        <td>5 Years</td>
+                        <td>環境構築、クライアント操作</td>
+                    </tr>
+                    <tr>
+                        <td>OS</td>
+                        <td>iOS / Android / Linux</td>
+                        <td>5+ Years</td>
+                        <td>環境設計・構築が可能</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Career Timeline (Parallel View) -->
+<div class="slide-container" id="slide4">
+    <div class="slide-decoration"></div>
+    <h2 class="slide-title">Career Timeline</h2>
+    <div class="content-area">
+        <div class="gantt-chart">
+            <!-- Timeline Axis -->
+            <div class="gantt-axis">
+                <span>2012</span>
+                <span>2015</span>
+                <span>2018</span>
+                <span>2021</span>
+                <span>2024</span>
+                <span>Now</span>
+            </div>
+            
+            <!-- Row 1: Foundation (Past) -->
+            <div class="gantt-row">
+                <div class="gantt-bar foundation" style="left: 0%; width: 10%;">
+                    <div class="gantt-info">
+                        <strong>エンジニア基盤形成期</strong><br>
+                        <span class="text-sm">~2012年 (ハードウェア保守/Web開発)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Momo Representative (Main Track) -->
+            <div class="gantt-row">
+                <div class="gantt-bar main-track" style="left: 15%; width: 85%;">
+                    <div class="gantt-info">
+                        <strong>株式会社momo 代表</strong> <span class="tag" style="background: rgba(255,255,255,0.4);">MAIN</span><br>
+                        <span class="text-sm">2014年 - 現在 (モバイルアプリ開発 / 経営)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3: Education (Parallel) -->
+            <div class="gantt-row">
+                 <div class="gantt-bar parallel-track" style="left: 60%; width: 30%;">
+                    <div class="gantt-info">
+                        <!-- display: inline に変更し、任期を横並びに（1行にまとめる） -->
+                        <strong style="display: inline; margin-bottom: 0;">専門大学 IT講師</strong>
+                        <span class="text-sm" style="margin-left: 8px;">(2020年 - 2024年)</span>
+                    </div>
+                 </div>
+            </div>
+
+            <!-- Row 4: AI Dev (Parallel) -->
+            <div class="gantt-row">
+                 <div class="gantt-bar parallel-track-2" style="left: 90%; width: 10%;">
+                    <div class="gantt-info" style="position: absolute; right: 10px; text-align: right; left: auto; width: max-content;">
+                        <!-- display: inline に変更し、任期を横並びに（1行にまとめる） -->
+                        <strong style="display: inline; margin-bottom: 0;">医療・福祉 AIアプリ開発</strong>
+                        <span class="text-sm" style="margin-left: 8px;">(2024年 -)</span>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Project Spotlight - Taxi -->
+<div class="slide-container" id="slide5">
+    <div class="slide-decoration"></div>
+    <h2 class="slide-title">Project: Taxi Dispatch App</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="image-wrapper">
+                <img src="https://placehold.co/600x400/f3f4f6/65a30d?text=Map+Interface+Visualization" alt="Taxi App Interface">
+            </div>
+            <div>
+                <h3>大規模タクシー車両位置管理システム</h3>
+                <p class="subtitle" style="color: var(--accent-color); margin-bottom: 20px; font-weight: 700;">Role: PM & Lead Engineer | Tech: Swift, SQLite</p>
+                <ul class="styled-list">
+                    <li><strong>概要:</strong> GPSとマップを活用し、車両の位置や状態をリアルタイムで管理する基幹アプリ（6年間の長期運用）。</li>
+                    <li><strong>担当:</strong> 詳細設計、開発、テスト、運用保守、ストア公開、顧客対応。</li>
+                    <li><strong>成果:</strong>
+                        <br>- GPS精度のバラつきを補正するロジックを実装。
+                        <br>- エンジニア領域を超え、PMとして仕様策定や技術選定、メンバーの進捗管理を担当。
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Project Spotlight - Medical AI -->
+<div class="slide-container" id="slide6">
+    <div class="slide-decoration"></div>
+    <h2 class="slide-title">Project: Medical AI</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>AI × 福祉・医療の最前線</h3>
+                <p class="subtitle" style="color: var(--accent-color); margin-bottom: 20px; font-weight: 700;">Role: Design & Dev | Tech: Flutter, Python</p>
+                <ul class="styled-list">
+                    <li><strong>プロジェクト概要:</strong><br>AI音声解析を活用した医療系アプリおよび福祉サポートアプリの開発。</li>
+                    <li><strong>技術的挑戦:</strong><br>Flutterを用いたクロスプラットフォーム開発に加え、Riveを使用した高度なアニメーション実装。FastAPIを採用し高速な連携を実現。</li>
+                    <li><strong>成果:</strong><br>企画・調査段階から参画し、デザインから実装までフルスタックに対応。直感的なUI/UXを実現。</li>
+                </ul>
+            </div>
+            <div class="image-wrapper">
+                <img src="https://placehold.co/600x400/f3f4f6/65a30d?text=AI+Medical+App+Interface" alt="Medical AI Interface">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Project Spotlight - IoT -->
+<div class="slide-container" id="slide7">
+    <div class="slide-decoration"></div>
+    <h2 class="slide-title">Project: IoT Device Control</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <!-- Image moved to left -->
+            <div class="image-wrapper">
+                <img src="https://placehold.co/600x400/f3f4f6/65a30d?text=IoT+Circuit+Design" alt="IoT Device Prototype">
+            </div>
+            <!-- Text moved to right -->
+            <div>
+                <h3>車両スイッチ制御IoTデバイス開発</h3>
+                <p class="subtitle" style="color: var(--accent-color); margin-bottom: 20px; font-weight: 700;">Role: Full Cycle Dev | Tech: Obj-C, Bluetooth, Embedded C</p>
+                <ul class="styled-list">
+                    <li><strong>概要:</strong> スマホアプリとIoT機器を連携させ、<strong style="color: var(--text-dark); text-decoration: underline; text-decoration-color: var(--accent-color);">車両内のスイッチ制御を行うIoTデバイス</strong>の開発。</li>
+                    <li><strong>担当:</strong> アプリ開発だけでなく、IoT機器の基板設計・組立・ファームウェア制御までを一貫して担当。</li>
+                    <li><strong>成果:</strong>
+                        <br>- Bluetooth通信による安定した機器制御を確立。
+                        <br>- ハード/ソフト両面を自社開発することで、短期間での試作機納品を実現。
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: Education & Management -->
+<div class="slide-container" id="slide8">
+    <div class="slide-decoration"></div>
+    <div class="bg-shape-2" style="right: -10%; top: -20%; left: auto;"></div>
+    <h2 class="slide-title">Leadership & Education</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <h3>IT講師 (4年間)</h3>
+                <p>専門大学にてIT基礎からJava/Python、アプリ開発までを指導。資格取得サポートや初学者へのメンタリングを通じて、技術の「言語化能力」を高めました。</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-users-gear"></i></div>
+                <h3>チームマネジメント</h3>
+                <p>5〜10名規模のプロジェクトにてサブリーダー/PMを担当。メンバーへのタスク配分、進捗管理、品質チェックを行い、複数案件を納期通りに完遂。</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-handshake"></i></div>
+                <h3>顧客折衝・要件定義</h3>
+                <p>要件定義やヒアリングなどの上流工程から参画。顧客と開発チームの間に立ち、仕様の認識齟齬を防ぎ、円滑なプロジェクト進行を実現。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 9: Strengths (Self PR) -->
+<div class="slide-container" id="slide9">
+    <div class="slide-decoration"></div>
+    <h2 class="slide-title">Core Strengths</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile" style="border-top: 4px solid var(--accent-color);">
+                <h3>技術への適応力</h3>
+                <p>Objective-CからSwift/Kotlinへの移行、そしてFlutterやAI技術への挑戦など、時代の変化に合わせて常にスキルセットをアップデートし続けています。</p>
+            </div>
+            <div class="tile" style="border-top: 4px solid var(--accent-color);">
+                <h3>改善志向の設計</h3>
+                <p>「作って終わり」ではなく、運用や将来の改修を見越した設計を行います。ユーザーからのフィードバックを製品に反映させ、価値を高める開発を心がけています。</p>
+            </div>
+            <div class="tile" style="border-top: 4px solid var(--accent-color);">
+                <h3>完遂する力</h3>
+                <p>開発だけでなく、要件定義から保守まで全フェーズを経験しているため、プロジェクト全体を俯瞰し、潜在的なリスクを事前に回避しながらゴールへ導きます。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Future Outlook -->
+<div class="slide-container" id="slide10">
+    <div class="slide-decoration"></div>
+    <div class="bg-shape-2" style="left: -10%; bottom: -20%;"></div>
+    <h2 class="slide-title">Future Outlook</h2>
+    <div class="content-area">
+        <div class="quote-layout">
+            <i class="fa-solid fa-quote-left" style="font-size: 60px; color: var(--accent-color); display: block; margin-bottom: 30px; opacity: 0.5;"></i>
+            <blockquote>
+                AIや音声解析などの新技術を積極的に活用し、社会課題や福祉分野への応用を通じて、<br>
+                <span>人とテクノロジーをつなぐソリューション</span>を創造します。
+            </blockquote>
+            <cite>Masato</cite>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 11: Contact -->
+<div class="slide-container" id="slide11">
+    <div class="content-area" style="text-align: center;">
+        <h1 style="font-size: 120px; margin-bottom: 20px; background: linear-gradient(135deg, var(--text-dark) 0%, var(--accent-color) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">THANK YOU</h1>
+        <p class="subtitle" style="font-size: 24px;">ご清覧ありがとうございました。</p>
+        <div style="margin-top: 80px;">
+            <a href="#" style="text-decoration: none; display: inline-block; padding: 20px 40px; background: var(--accent-color); color: white; border-radius: 50px; font-weight: 700; font-size: 20px; box-shadow: 0 10px 20px -10px rgba(101, 163, 13, 0.5); transition: all 0.3s ease;">
+                Contact me for opportunities
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
